@@ -1,4 +1,4 @@
-/* Reset ukrytych marginesów przeglądarki */
+
 * {
     margin: 0;
     padding: 0;
@@ -9,14 +9,13 @@ html, body {
     height: 100%;
 }
 
-/* Zamieniamy body w elastyczny kontener pionowy */
 body {
     font-family: Arial, sans-serif;
     width: 100%;
     max-width: 1200px;
     min-height: 100vh;
     margin: 0 auto;
-    padding: 20px; /* Równy, estetyczny padding z każdej strony */
+    padding: 20px; 
     background-color: #f4f4f4;
     display: flex;
     flex-direction: column;
@@ -60,14 +59,9 @@ main {
     margin: 0 auto;
     box-shadow: 0 5px 20px rgba(0,0,0,0.08);
     
-    /* MAGIA: flex: 1 automatycznie rozciąga białe tło w dół, 
-       wypełniając całą pustą przestrzeń i idealnie stykając się ze stopką */
+    /* flex: 1 automatycznie rozciąga białe tło w dół, 
+       wypełniając całą pustą przestrzeń stykając się ze stopką */
     flex: 1; 
-}
-
-/* Klasa spacerera nie jest już potrzebna, ukrywamy ją */
-.footer-spacer {
-    display: none;
 }
 
 #welcome {
