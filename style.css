@@ -1,0 +1,213 @@
+/* Reset ukrytych marginesów przeglądarki */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* Zamieniamy body w elastyczny kontener pionowy */
+body {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px; /* Równy, estetyczny padding z każdej strony */
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background-color: #555;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #777;
+}
+
+nav a.active {
+    background-color: #1e90ff;
+}
+
+/* Połączone deklaracje main i usunięte 150vh */
+main {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    
+    /* MAGIA: flex: 1 automatycznie rozciąga białe tło w dół, 
+       wypełniając całą pustą przestrzeń i idealnie stykając się ze stopką */
+    flex: 1; 
+}
+
+/* Klasa spacerera nie jest już potrzebna, ukrywamy ją */
+.footer-spacer {
+    display: none;
+}
+
+#welcome {
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 30px;
+}
+
+#welcome h3 {
+    font-size: 1.9rem;
+    margin-top: 30px;
+    margin-bottom: 16px;
+}
+
+#welcome p {
+    line-height: 1.9;
+    margin-bottom: 26px;
+}
+
+.page h2 {
+    text-align: center;
+}
+
+/* Stopka uwalniana z position: fixed - teraz zachowuje się naturalnie */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px; /* Elegancki odstęp od białego kontenera */
+}
+
+/* Bike list and gallery */
+.bike-section {
+    display: flex;
+    gap: 20px;
+}
+.bike-list {
+    width: 220px;
+    border-right: 1px solid #e0e0e0;
+    padding-right: 10px;
+}
+.bike-item {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.bike-item:hover, .bike-item.active {
+    background: #f0f8ff;
+}
+.bike-detail {
+    flex: 1;
+}
+.bike-desc {
+    white-space: pre-wrap;
+    margin-top: 10px;
+}
+.bike-desc p {
+    margin: 0 0 0.8rem;
+}
+.gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px auto 0;
+    max-width: 100%;
+}
+.gallery img.gallery-img {
+    max-width: 480px;
+    max-height: 320px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: zoom-in;
+}
+.arrow {
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #333;
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.arrow:active { transform: translateY(1px); }
+
+@media (max-width: 700px) {
+    .bike-section { flex-direction: column; }
+    .bike-list { width: 100%; border-right: none; padding-right: 0; }
+}
+.image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+}
+.image-modal.open {
+    display: flex;
+}
+.image-modal__content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background: #111;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    text-align: center;
+}
+.image-modal__img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+.image-modal__caption {
+    margin: 12px 0 0;
+    color: white;
+    font-size: 0.95rem;
+}
+.image-modal__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+

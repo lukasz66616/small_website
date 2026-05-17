@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja strona</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Witaj na mojej stronie!</h1>
+    </header>
+    <nav>
+        <a href="#" data-page="welcome">Strona główna</a>
+        <a href="#" data-page="road">Moje ulubione rowery szosowe</a>
+        <a href="#" data-page="mtb">Moje ulubione rowery MTB</a>
+    </nav>
+    <main>
+        <section id="welcome" class="page">
+            <h3>O mnie</h3>
+            <p>Jestem pasjonatem rowerów i kolarstwa. Interesuję się zarówno lekkimi rowerami szosowymi, jak i mocnymi maszynami MTB do jazdy w trudnym terenie. Na tej stronie dzielę się moimi ulubionymi modelami, zdjęciami oraz opisami rowerów, które najbardziej mnie inspirują.</p>
+            <h3>Moja pasja do rowerów</h3>
+            <p>Rower to dla mnie coś więcej niż tylko środek transportu — to prędkość, emocje i wolność. Uwielbiam nowoczesne rowery szosowe, agresywne modele enduro oraz technologie wykorzystywane w świecie kolarstwa. Strona powstała po to, aby pokazać moje ulubione modele i podzielić się zajawką na dwa kółka.</p>
+        </section>
+
+        <section id="road" class="page" style="display:none;">
+            <h2>Moje ulubione rowery szosowe</h2>
+            <div class="bike-section">
+                <aside class="bike-list" aria-label="Lista rowerów szosowych">
+                    <!-- bike items populated by JS -->
+                </aside>
+                <div class="bike-detail">
+                    <h3 class="bike-name"></h3>
+                    <p class="bike-desc"></p>
+                    <div class="gallery">
+                        <button class="arrow prev">‹</button>
+                        <img class="gallery-img" src="" alt="zdjęcie roweru">
+                        <button class="arrow next">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mtb" class="page" style="display:none;">
+            <h2>Moje ulubione rowery MTB</h2>
+            <div class="bike-section">
+                <aside class="bike-list" aria-label="Lista rowerów MTB">
+                    <!-- bike items populated by JS -->
+                </aside>
+                <div class="bike-detail">
+                    <h3 class="bike-name"></h3>
+                    <p class="bike-desc"></p>
+                    <div class="gallery">
+                        <button class="arrow prev">‹</button>
+                        <img class="gallery-img" src="" alt="zdjęcie roweru">
+                        <button class="arrow next">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="image-modal" aria-hidden="true">
+        <div class="image-modal__content" role="dialog" aria-modal="true">
+            <button class="image-modal__close" aria-label="Zamknij powiększenie">×</button>
+            <img class="image-modal__img" src="" alt="">
+            <p class="image-modal__caption"></p>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+    <div class="footer-spacer"></div>
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+</html>
